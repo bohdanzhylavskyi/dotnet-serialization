@@ -8,13 +8,13 @@ namespace Task3
         public required string DepartmentName
         {
             get;
-            init;
+            set;
         }
 
         public required List<Employee> Employees
         {
             get;
-            init;
+            set;
         }
 
         public override string ToString()
@@ -22,7 +22,7 @@ namespace Task3
             var lines = new string[]
             {
                 $"Department name: {DepartmentName}",
-                $"Employees: {(Employees != null ? string.Join(", ", Employees.Select(e => e.EmployeeName)) : "-")}"
+                $"Employees: {(Employees != null? string.Join(", ", Employees.Select(e => e.EmployeeName)) : "-")}"
             };
 
             return string.Join("\n", lines);

@@ -23,7 +23,15 @@ namespace Task3
 
             var clonedDepartment = DeepClone(department, serializerOptions);
 
-            Console.WriteLine(clonedDepartment.ToString());
+            clonedDepartment.DepartmentName = "Finance";
+            clonedDepartment.Employees.Clear();
+            clonedDepartment.Employees.AddRange(new[] {
+                new Employee() { EmployeeName = "Ben Johnson" },
+                new Employee() { EmployeeName = "Liza Rose" },
+            });
+
+            Console.WriteLine($"Original department object:\n{department}");
+            Console.WriteLine($"\nCloned department object:\n{clonedDepartment}");
         }
 
         static T? DeepClone<T>(T obj, JsonSerializerOptions serializerOptions)

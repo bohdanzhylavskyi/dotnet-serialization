@@ -4,11 +4,14 @@ namespace JsonSerialization
 {
     internal class Employee
     {
+        [JsonInclude]
         [JsonPropertyName("name")]
-        public required string EmployeeName
+        public readonly string EmployeeName;
+
+        public Employee(string employeeName)
         {
-            get;
-            init;
+
+            EmployeeName = employeeName;
         }
 
         public override bool Equals(object? obj) => Equals(obj as Employee);

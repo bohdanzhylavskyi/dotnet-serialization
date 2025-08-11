@@ -27,7 +27,7 @@ namespace Task1.XmlSerialization
             }
 
             Console.WriteLine("Serialized department:\n");
-            Console.WriteLine(File.ReadAllText(Filename));
+            Console.WriteLine(File.ReadAllText(Filename)); // simplified approach just to show serialization result
 
             using (var reader = new StreamReader(Filename))
             {
@@ -40,8 +40,8 @@ namespace Task1.XmlSerialization
                 else
                 {
                     Console.WriteLine("\nSerialization/deserialization failed — the deserialized object does not match the original.\n");
-                    Console.WriteLine($"Original object stringified:\n{department.ToString()}\n");
-                    Console.WriteLine($"Deserialized object stringified:\n{deserializedDepartment.ToString()}\n");
+                    Console.WriteLine($"Original object stringified:\n{department}\n");
+                    Console.WriteLine($"Deserialized object stringified:\n{deserializedDepartment}\n");
                 }
             }
         }
